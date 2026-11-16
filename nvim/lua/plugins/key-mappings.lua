@@ -13,7 +13,10 @@ return {
             event = "FileType",
             -- the rest of the autocmd options (:h nvim_create_autocmd)
             desc = "Insert mode text replacements",
-            callback = function() vim.keymap.set("ia", "cell", "# %%", { buffer = true }) end,
+            callback = function()
+              vim.keymap.set("ia", "cell", '# %% jupyter={"source_hidden": true}', { buffer = true })
+              vim.keymap.set("ia", "mark", "# %% [markdown]", { buffer = true })
+            end,
           },
         },
       },

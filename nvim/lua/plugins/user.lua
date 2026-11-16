@@ -7,6 +7,27 @@
 ---@type LazySpec
 return {
   {
+    "folke/todo-comments.nvim",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    opts = {
+      -- your configuration comes here
+      -- or leave it empty to use the default settings
+      -- refer to the configuration section below
+      highlight = {
+        pattern = [[.*<(KEYWORDS)\s]],
+      },
+    },
+  },
+  {
+    "nvim-mini/mini.surround",
+    version = "*",
+    config = function()
+      require("mini.surround").setup {
+        search_method = "cover_or_nearest",
+      }
+    end,
+  },
+  {
     "MagicDuck/grug-far.nvim",
     -- Note (lazy loading): grug-far.lua defers all it's requires so it's lazy by default
     -- additional lazy config to defer loading is not really needed...
