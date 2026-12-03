@@ -15,6 +15,7 @@ return {
       codelens = true, -- enable/disable codelens refresh on start
       inlay_hints = false, -- enable/disable inlay hints on start
       semantic_tokens = true, -- enable/disable semantic token highlighting
+      signature_help = true, -- enable/disable automatic signature help
     },
     -- customize lsp formatting options
     formatting = {
@@ -31,7 +32,9 @@ return {
       disabled = { -- disable formatting capabilities for the listed language servers
         -- disable lua_ls formatting capability if you want to use StyLua to format your lua code
         -- "lua_ls",
-        -- "ruff",
+        "ruff",
+        "ty",
+        "pyrefly",
       },
       timeout_ms = 2000, -- default format timeout
       -- filter = function(client) -- fully override the default formatting function
@@ -40,7 +43,6 @@ return {
     },
     -- enable servers that you already have installed without mason
     servers = {
-      -- "pyright",
       "basedpyright",
     },
     -- customize language server configuration options passed to `lspconfig`
@@ -55,6 +57,9 @@ return {
 
       -- the key is the server that is being setup with `lspconfig`
       -- rust_analyzer = false, -- setting a handler to false will disable the set up of that language server
+      ruff = false,
+      ty = false,
+      pyrefly = false,
       -- pyright = function(_, opts) require("lspconfig").pyright.setup(opts) end -- or a custom handler function can be passed
     },
     -- Configure buffer local auto commands to add when attaching a language server
