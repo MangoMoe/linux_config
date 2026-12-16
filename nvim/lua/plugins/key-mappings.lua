@@ -50,6 +50,11 @@ return {
           ["<Leader>j"] = { desc = "Jupyter Ascending" },
           ["<Leader>js"] = { "<cmd>JupyterStartServer<cr>", desc = "Start Jupyter Server for Synced File" },
           ["<Leader>jk"] = { "<cmd>JupyterStopServer<cr>", desc = "Kill/Stop Jupyter Server for Synced File" },
+          ["<Leader>e"] = { "<cmd>Neotree current<cr>", desc = "Open Neotree in the current window" },
+          ["<Leader>be"] = {
+            "<cmd>Neotree buffers current<cr>",
+            desc = "Open Buffer list in Neotree in the current window",
+          },
         },
         t = {
           -- setting a mapping to false will disable it
