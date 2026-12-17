@@ -81,6 +81,15 @@ return {
             cond = "textDocument/declaration",
           },
         },
+        i = {
+          ["<C-h>"] = {
+            function() vim.lsp.buf.hover() end,
+          },
+          -- Doesn't work for some reason
+          -- ["<C-A-s>"] = {
+          --   function() vim.lsp.buf.signature_help { focus = true } end,
+          -- },
+        },
       },
     },
   },

@@ -36,21 +36,34 @@
 
 vim.o.clipboard = "unnamedplus"
 
-local function paste()
-  return {
-    vim.fn.split(vim.fn.getreg "", "\n"),
-    vim.fn.getregtype "",
-  }
-end
-
 vim.g.clipboard = {
-  name = "OSC 52",
+  name = "win32yank-wsl",
   copy = {
-    ["+"] = require("vim.ui.clipboard.osc52").copy "+",
-    ["*"] = require("vim.ui.clipboard.osc52").copy "*",
+    ["+"] = "win32yank.exe -i --crlf",
+    ["*"] = "win32yank.exe -i --crlf",
   },
   paste = {
-    ["+"] = paste,
-    ["*"] = paste,
+    ["+"] = "win32yank.exe -o --lf",
+    ["*"] = "win32yank.exe -o --lf",
   },
+  cache_enabled = true,
 }
+
+-- local function paste()
+--   return {
+--     vim.fn.split(vim.fn.getreg "", "\n"),
+--     vim.fn.getregtype "",
+--   }
+-- end
+
+-- vim.g.clipboard = {
+--   name = "OSC 52",
+--   copy = {
+--     ["+"] = require("vim.ui.clipboard.osc52").copy "+",
+--     ["*"] = require("vim.ui.clipboard.osc52").copy "*",
+--   },
+--   paste = {
+--     ["+"] = paste,
+--     ["*"] = paste,
+--   },
+-- }
